@@ -22,6 +22,11 @@ SITEMAP_XML = """<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>https://infralab.fuda.com.br/tools/ip</loc></url>
   <url><loc>https://infralab.fuda.com.br/tools/cidr</loc></url>
   <url><loc>https://infralab.fuda.com.br/tools/dns</loc></url>
+  <url><loc>https://infralab.fuda.com.br/tools/aws-iam</loc></url>
+  <url><loc>https://infralab.fuda.com.br/tools/aws-terraform</loc></url>
+  <url><loc>https://infralab.fuda.com.br/tools/oci-terraform</loc></url>
+  <url><loc>https://infralab.fuda.com.br/tools/oci-iam</loc></url>
+  <url><loc>https://infralab.fuda.com.br/api-examples</loc></url>
 </urlset>
 """
 

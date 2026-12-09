@@ -45,3 +45,7 @@
 - [x] Análise de statements OCI IAM com Gemini
 - [x] Duplicações determinísticas, findings candidatos e revisão humana
 - [x] Limites, privacidade, testes mockados e documentação
+
+# Sprint 14
+- [x] Incluindo feature para navegador
+- [x] Criando pagina api-examples

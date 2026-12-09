@@ -50,6 +50,8 @@
         operations, and automation.
       </p>
 
+      <p><a href="/api-examples">API examples with JSON and curl</a></p>
+
       <ul class="tool-list" aria-label="Network tools">
         <li>
           <a class="tool-item" href="/tools/ip">
@@ -58,7 +60,6 @@
               <span>View the address and request details seen by the service.</span>
             </span>
           </a>
-          <p class="curl-example"><code>curl https://infralab.fuda.com.br/api/ip</code></p>
         </li>
         <li>
           <a class="tool-item" href="/tools/cidr">
@@ -67,7 +68,6 @@
               <span>Calculate IPv4 and IPv6 networks.</span>
             </span>
           </a>
-          <p class="curl-example"><code>curl 'https://infralab.fuda.com.br/api/cidr?cidr=192.168.10.25/24'</code></p>
         </li>
         <li>
           <a class="tool-item" href="/tools/dns">
@@ -76,43 +76,38 @@
               <span>Look up public DNS records and TTL values.</span>
             </span>
           </a>
-          <p class="curl-example"><code>curl 'https://infralab.fuda.com.br/api/dns?domain=example.com&amp;record_type=A'</code></p>
         </li>
         <li>
-          <div class="tool-item">
+          <a class="tool-item" href="/tools/aws-iam">
             <span class="tool-copy">
               <strong>AWS IAM Policy Validator</strong>
               <span>Validate identity policy syntax and structure.</span>
             </span>
-          </div>
-          <p class="curl-example"><code>curl -X POST 'https://infralab.fuda.com.br/api/aws/iam-validate' -H 'Content-Type: text/plain' --data-binary @policy.json</code></p>
+          </a>
         </li>
         <li>
-          <div class="tool-item">
+          <a class="tool-item" href="/tools/aws-terraform">
             <span class="tool-copy">
               <strong>AWS Terraform Plan Inspector</strong>
               <span>Summarize planned AWS resource changes and flag selected risks.</span>
             </span>
-          </div>
-          <p class="curl-example"><code>curl -X POST 'https://infralab.fuda.com.br/api/aws/terraform-plan-analyze' -H 'Content-Type: application/json' --data-binary @plan.json</code></p>
+          </a>
         </li>
         <li>
-          <div class="tool-item">
+          <a class="tool-item" href="/tools/oci-terraform">
             <span class="tool-copy">
               <strong>OCI Terraform Plan Inspector</strong>
               <span>Summarize planned OCI resource changes and flag deletions or replacements.</span>
             </span>
-          </div>
-          <p class="curl-example"><code>curl -X POST 'https://infralab.fuda.com.br/api/oci/terraform-plan-analyze' -H 'Content-Type: application/json' --data-binary @plan.json</code></p>
+          </a>
         </li>
         <li>
-          <div class="tool-item">
+          <a class="tool-item" href="/tools/oci-iam">
             <span class="tool-copy">
               <strong>OCI IAM Policy Analyzer</strong>
               <span>Review OCI policy statements for duplicates, broad access, and potential redundancy.</span>
             </span>
-          </div>
-          <p class="curl-example"><code>curl -X POST 'https://infralab.fuda.com.br/api/oci/iam-policy-analyze' -H 'Content-Type: application/json' --data-binary @oci-policy.json</code></p>
+          </a>
         </li>
         <li class="tool-item upcoming-item">
           <span class="tool-copy">

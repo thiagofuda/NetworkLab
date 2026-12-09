@@ -19,45 +19,15 @@ def test_home_page_displays_landing_content_and_real_tool_links() -> None:
     )
     assert "https://github.com/thiagofuda/NetworkLab" in response.text
     assert "https://github.com/thiagofuda/homeLab" in response.text
-    assert "curl https://infralab.fuda.com.br/api/ip" in response.text
-    assert (
-        "curl 'https://infralab.fuda.com.br/api/cidr?cidr=192.168.10.25/24'"
-        in response.text
-    )
-    assert (
-        "curl 'https://infralab.fuda.com.br/api/dns?domain=example.com&amp;record_type=A'"
-        in response.text
-    )
     assert 'class="brand-name" href="/">InfraLab</a>' in response.text
     assert "InfraLab GitHub" in response.text
     assert 'class="author-link" href="/about">Thiago Fuda</a>' in response.text
     assert 'class="tool-item" href="/tools/ip"' in response.text
     assert 'class="tool-item" href="/tools/cidr"' in response.text
     assert 'class="tool-item" href="/tools/dns"' in response.text
-    assert "curl https://infralab.fuda.com.br/api/ip" in response.text
-    assert (
-        "curl 'https://infralab.fuda.com.br/api/cidr?cidr=192.168.10.25/24'"
-        in response.text
-    )
-    assert (
-        "curl 'https://infralab.fuda.com.br/api/dns?domain=example.com&amp;record_type=A'"
-        in response.text
-    )
-    assert "AWS IAM Policy Validator" in response.text
-    assert "https://infralab.fuda.com.br/api/aws/iam-validate" in response.text
-    assert "--data-binary @policy.json" in response.text
-    assert "AWS Terraform Plan Inspector" in response.text
-    assert "OCI Terraform Plan Inspector" in response.text
-    assert (
-        "https://infralab.fuda.com.br/api/aws/terraform-plan-analyze" in response.text
-    )
-    assert (
-        "https://infralab.fuda.com.br/api/oci/terraform-plan-analyze" in response.text
-    )
-    assert "--data-binary @plan.json" in response.text
-    assert "OCI IAM Policy Analyzer" in response.text
-    assert "https://infralab.fuda.com.br/api/oci/iam-policy-analyze" in response.text
-    assert "--data-binary @oci-policy.json" in response.text
+    assert 'href="/api-examples"' in response.text
+    for tool in ("aws-iam", "aws-terraform", "oci-terraform", "oci-iam"):
+        assert f'class="tool-item" href="/tools/{tool}"' in response.text
     assert "SSL/TLS Checker" in response.text
     assert '<span class="coming-soon">Em breve</span>' in response.text
     assert "Built with" not in response.text
@@ -102,6 +72,11 @@ def test_sitemap_lists_public_html_pages() -> None:
         "https://infralab.fuda.com.br/tools/ip",
         "https://infralab.fuda.com.br/tools/cidr",
         "https://infralab.fuda.com.br/tools/dns",
+        "https://infralab.fuda.com.br/tools/aws-iam",
+        "https://infralab.fuda.com.br/tools/aws-terraform",
+        "https://infralab.fuda.com.br/tools/oci-terraform",
+        "https://infralab.fuda.com.br/tools/oci-iam",
+        "https://infralab.fuda.com.br/api-examples",
     ]
 
 
