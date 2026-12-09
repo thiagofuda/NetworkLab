@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.title }} | InfraLab{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <h1 class="h2 mb-3">{{ tool.title }}</h1>
+    <p>{{ tool.help }}</p>
+    <p class="text-body-secondary">
+      {% if statements %}
+        Statements are sent to Google Gemini. Use sample or non-confidential data.
+        Findings are for human review.
+      {% else %}
+        Use sample or non-confidential data. Maximum {{ tool.limit // 1024 }} KiB.
+      {% endif %}
+      <a href="/api-examples#{{ tool_name }}">View JSON and curl example</a>
+    </p>
+    <noscript>
+      <p class="alert alert-warning">Enable JavaScript to submit this form, or use the curl example.</p>
+    </noscript>
+    <form id="analysis-form" data-endpoint="{{ tool.endpoint }}"
+          data-content-type="{{ tool.media_type }}" data-limit="{{ tool.limit }}"
+          data-statements="{{ 'true' if statements else 'false' }}">
+      <label for="analysis-input" class="form-label fw-semibold">
+        {{ "Policy statements or JSON" if statements else "JSON input" }}
+      </label>
+      <textarea class="form-control font-monospace" id="analysis-input"
+                rows="14" spellcheck="false" required></textarea>
+      <div class="mt-3">
+        <label for="analysis-file" class="form-label">Open a local file</label>
+        <input type="file" class="form-control" id="analysis-file" accept=".json,.txt">
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button type="submit" class="btn btn-primary" id="analysis-submit" disabled>
+          {{ "Validate policy" if tool_name == "aws-iam" else "Run analysis" }}
+        </button>
+        <button type="button" class="btn btn-outline-secondary" id="load-example" disabled>
+          Load example
+        </button>
+      </div>
+      <textarea id="analysis-example" hidden>{{ sample }}</textarea>
+    </form>
+  </div>
+  <section class="col-lg-5" aria-labelledby="analysis-results-title">
+    <h2 class="h4" id="analysis-results-title">Result</h2>
+    <p id="analysis-status" class="text-body-secondary" role="status">
+      Submit input to see the result here.
+    </p>
+    <ul id="analysis-findings" class="list-group mb-3" hidden></ul>
+    <details id="analysis-response" hidden>
+      <summary>View full API response</summary>
+      <pre class="bg-body rounded border p-3 mt-2 overflow-auto"><code id="analysis-json"></code></pre>
+    </details>
+  </section>
+</div>
+<script src="{{ url_for('static', path='js/analyze_tool.js').path }}" defer></script>
+{% endblock %}

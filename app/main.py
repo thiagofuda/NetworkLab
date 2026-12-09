@@ -12,6 +12,7 @@ from app.routers.iam_policy import router as iam_policy_router
 from app.routers.ip import router as ip_router
 from app.routers.oci_iam_policy import router as oci_iam_policy_router
 from app.routers.terraform_plan import router as terraform_plan_router
+from app.routers.tool_pages import router as tool_pages_router
 from app.services.gemini_service import GeminiPolicyAnalyzer
 
 
@@ -43,6 +44,7 @@ def create_app() -> FastAPI:
     application.include_router(terraform_plan_router)
     application.include_router(api_router)
     application.include_router(ip_router)
+    application.include_router(tool_pages_router)
     return application
 
 

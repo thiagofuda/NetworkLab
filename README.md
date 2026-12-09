@@ -17,9 +17,9 @@ https://infralab.fuda.com.br
 | Terraform Plan Inspector | Analyzes Terraform plans in JSON format for AWS and OCI, highlighting changes that may need attention. |
 | OCI IAM Policy Analyzer | Uses Gemini to identify potentially redundant or overly broad permissions. |
 
-The networking tools have simple web pages. The others are APIs that can be called from a terminal or a script.
-
-Endpoints and request formats are available at https://infralab.fuda.com.br/docs.
+All tools can be used via a web browser, starting from the home page.
+To run them from the terminal, refer to the [JSON and curl examples](https://infralab.fuda.com.br/api-examples).
+The [interactive reference](https://infralab.fuda.com.br/docs) describes the endpoints.
 
 ## Usage examples
 

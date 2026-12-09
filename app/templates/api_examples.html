@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}API Examples | InfraLab{% endblock %}
+
+{% block content %}
+<h1>API examples</h1>
+<p>Run these commands in a terminal. For a POST request, save the example JSON in
+  the named file and run curl from the same directory. Use non-confidential data.</p>
+<p><a href="/docs">Open interactive API reference</a></p>
+
+<nav aria-label="API examples">
+  <ul>
+    <li><a href="#networking">Networking</a></li>
+    {% for name, example in examples.items() %}
+      <li><a href="#{{ name }}">{{ example.title }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+
+<section class="mt-4" id="networking">
+  <h2 class="h4">Networking</h2>
+  <p>These requests use GET. CIDR and DNS take URL query parameters.</p>
+  <pre class="bg-body border rounded p-3 overflow-auto"><code>curl -sS '{{ public_url }}/api/ip'
+curl -sS '{{ public_url }}/api/cidr?cidr=192.168.10.25%2F24'
+curl -sS '{{ public_url }}/api/dns?domain=example.com&amp;record_type=A'</code></pre>
+</section>
+
+{% for name, example in examples.items() %}
+<section class="mt-5" id="{{ name }}">
+  <h2 class="h4">{{ example.title }}</h2>
+  <p><a href="/tools/{{ name }}">Open browser tool</a></p>
+  {% if name.endswith('-terraform') %}
+    <p>The JSON below is a minimal sample. To inspect your own plan, export it
+      with <code>terraform show -json tfplan &gt; {{ example.filename }}</code>.</p>
+  {% elif name == 'aws-iam' %}
+    <p>The file contains JSON. This endpoint expects it as <code>text/plain</code>.</p>
+  {% elif name == 'oci-iam' %}
+    <p>Use one string per statement. The statements are sent to Google Gemini.
+      Findings are suggestions for human review.</p>
+  {% endif %}
+  <h3 class="h6"><code>{{ example.filename }}</code></h3>
+  <pre class="bg-body border rounded p-3 overflow-auto"><code>{{ example.sample }}</code></pre>
+  <h3 class="h6">Run with curl</h3>
+  <pre class="bg-body border rounded p-3 overflow-auto"><code>{{ example.command }}</code></pre>
+</section>
+{% endfor %}
+{% endblock %}
